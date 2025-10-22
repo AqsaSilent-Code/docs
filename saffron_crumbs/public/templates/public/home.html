@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block extra_head %}
+<style>
+.hero {
+  min-height: 80vh;
+  display: grid;
+  place-items: center;
+  background: var(--hero-bg);
+  color: var(--text-primary);
+  text-align: center;
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1509440159598-8b2b0b4bfe2e?q=80&w=2000&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.25;
+  z-index: -1;
+}
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+.carousel {
+  padding: 2rem 0;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero" data-aos="fade-up">
+  <div>
+    <h1>Bakery eCommerce — Smart & AI Powered</h1>
+    <p style="margin: 1rem 0 2rem">Mood + Weather recommendations, Daraz-style cart, dual language.</p>
+    <a class="btn primary" href="#featured">Explore Featured</a>
+  </div>
+</section>
+
+<section id="featured" class="container" data-aos="fade-up">
+  <h2 style="margin:2rem 0">Featured Items</h2>
+  <div class="swiper">
+    <div class="swiper-wrapper">
+      {% for i in range(1,7) %}
+      <div class="swiper-slide card">
+        <img alt="product" src="https://picsum.photos/seed/bakery{{i}}/600/400"/>
+        <div class="card-body">
+          <h3>Signature Cake {{ i }}</h3>
+          <p>Rich, moist, and delightful.</p>
+          <button class="btn" onclick="addToCart({id: {{i}}, name: 'Cake {{i}}', price: 1200})">Add to Cart</button>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('public.static', filename='js/cart.js') }}"></script>
+<script>
+  const swiper = new Swiper('.swiper', {
+    slidesPerView: 1,
+    spaceBetween: 16,
+    loop: true,
+    pagination: { el: '.swiper-pagination', clickable: true },
+    navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+    breakpoints: {
+      640: { slidesPerView: 2 },
+      1024: { slidesPerView: 3 }
+    }
+  });
+</script>
+{% endblock %}

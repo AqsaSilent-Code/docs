@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="{{ session.get('theme', 'light') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ t('app_name') }} - {{ t('home_title') }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="{{ url_for('public.static', filename='css/theme.css') }}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header class="nav">
+    <div class="container">
+      <a class="logo" href="/">🍰 {{ t('app_name') }}</a>
+      <nav>
+        <a href="/?lang={{ 'ur' if session.get('lang','en')=='en' else 'en' }}" class="btn">{{ t('toggle_lang') }}</a>
+        <a href="/?theme={{ 'dark' if session.get('theme','light')=='light' else 'light' }}" class="btn">{{ t('toggle_theme') }}</a>
+        <a href="/admin" class="btn">{{ t('admin') }}</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">
+    <div class="container">© {{ t('app_name') }} — 2025</div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    AOS.init({ once: true });
+  </script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

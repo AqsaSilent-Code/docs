@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block extra_head %}
+<style>
+.grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem }
+.tile{ padding:1rem; border-radius:14px; background:var(--surface); box-shadow:var(--shadow) }
+.chart{ height:240px; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="container" style="padding:2rem 0">
+  <h2>Admin Dashboard</h2>
+  <div class="grid" style="margin:1rem 0 2rem">
+    <div class="tile">Sales Today: Rs 12,450</div>
+    <div class="tile">Orders: 23</div>
+    <div class="tile">Low Stock: 4</div>
+    <div class="tile">Top Product: Signature Cake</div>
+  </div>
+  <canvas id="salesChart" class="chart"></canvas>
+  <form action="{{ url_for('admin.logout') }}" method="post" style="margin-top:2rem">
+    <button class="btn">Logout</button>
+  </form>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  const ctx = document.getElementById('salesChart');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+      datasets: [{ label:'Revenue', data:[12,19,7,14,20,23,15], borderColor:'#d4a373', backgroundColor:'rgba(212,163,115,.25)', tension:.4 }]
+    },
+    options: {
+      plugins: { legend: { labels: { color: getComputedStyle(document.documentElement).getPropertyValue('--text-primary') } } },
+      scales: { x: { ticks: { color: getComputedStyle(document.documentElement).getPropertyValue('--text-secondary') } }, y: { ticks: { color: getComputedStyle(document.documentElement).getPropertyValue('--text-secondary') } } }
+    }
+  });
+</script>
+{% endblock %}
